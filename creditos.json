@@ -1,0 +1,51 @@
+{
+ "titulo": "PUERTO ÍNDICE",
+ "subtitulo": "Un videojuego para aprender SQL",
+ "secciones": [
+  {
+   "titulo": "Equipo",
+   "lineas": [
+    "García Cruz Johan Andrés · Dirección de IHC/UX",
+    "Quintero Vallejo Fabián Alejandro · Investigación UX",
+    "López Alaniz Alain · Contenidos y arquitectura de información",
+    "Estrada Romero Sergio Eduardo · Diseño de interacción y diseño visual"
+   ]
+  },
+  {
+   "titulo": "Programación",
+   "lineas": [
+    "Estrada Romero Sergio Eduardo"
+   ]
+  },
+  {
+   "titulo": "Arte",
+   "lineas": [
+    "Quintero Vallejo Fabián Alejandro · López Alaniz Alain",
+    "Imágenes generadas con ayuda de Gemini (Google) y Canva IA (Canva), ajustadas por Quintero Vallejo Fabián Alejandro"
+   ]
+  },
+  {
+   "titulo": "Profesores",
+   "lineas": [
+    "Sergio Agustín Olivares Granados",
+    "Omar Demetrio Plascencia Flores"
+   ]
+  },
+  {
+   "titulo": "Diseño de Interfaces Hombre-Máquina",
+   "lineas": [
+    "Licenciatura en Informática",
+    "Universidad Autónoma de Nayarit · Diciembre 2026"
+   ]
+  },
+  {
+   "titulo": "Herramientas",
+   "lineas": [
+    "Hecho con GDevelop",
+    "La versión de prueba con la que se recabaron los datos se hizo con Godot Engine (licencia MIT)",
+    "Fuentes Special Elite (licencia Apache 2.0) y Courier Prime (SIL Open Font License)"
+   ]
+  }
+ ],
+ "cierre": "Gracias a los estudiantes de Informática que probaron el juego y nos ayudaron a mejorarlo."
+}

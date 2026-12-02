@@ -1,0 +1,12 @@
+{
+  "name": "Puerto Índice",
+  "short_name": "Puerto Índice",
+  "id": "mx.uan.puertoindice",
+  "description": "Juego educativo de SQL — Interfaces Hombre-Máquina",
+  "orientation": "landscape",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "black",
+  "categories": ["games", "entertainment"],
+  "icons": []
+}

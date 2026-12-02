@@ -1,0 +1,228 @@
+{
+ "reportes": {
+  "columnas": [
+   "id",
+   "fecha",
+   "lugar",
+   "descripcion"
+  ],
+  "filas": [
+   [
+    1,
+    "2026-10-12",
+    "Parque Alameda",
+    "Se reportó una bicicleta perdida."
+   ],
+   [
+    2,
+    "2026-10-12",
+    "Mercado del Puerto",
+    "Robo de fruta en un puesto."
+   ],
+   [
+    3,
+    "2026-10-13",
+    "Biblioteca Municipal",
+    "Ventana rota durante la noche."
+   ],
+   [
+    4,
+    "2026-10-13",
+    "Estación del Tren",
+    "Maleta olvidada en el andén."
+   ],
+   [
+    5,
+    "2026-10-14",
+    "Museo Central",
+    "Robo de una estatuilla a las 23:40. Una testigo vio un auto rojo con placa JKL."
+   ],
+   [
+    6,
+    "2026-10-15",
+    "Calle Faro",
+    "Perro extraviado."
+   ]
+  ]
+ },
+ "vehiculos": {
+  "columnas": [
+   "placa",
+   "modelo",
+   "color",
+   "id_dueno"
+  ],
+  "filas": [
+   [
+    "JKL-482",
+    "Sedán",
+    "rojo",
+    1
+   ],
+   [
+    "JKL-917",
+    "Coupé",
+    "rojo",
+    2
+   ],
+   [
+    "JKL-105",
+    "Camioneta",
+    "azul",
+    3
+   ],
+   [
+    "JKL-330",
+    "Taxi",
+    "negro",
+    4
+   ],
+   [
+    "MNP-204",
+    "Sedán",
+    "rojo",
+    5
+   ],
+   [
+    "RST-731",
+    "Pickup",
+    "gris",
+    6
+   ]
+  ]
+ },
+ "personas": {
+  "columnas": [
+   "id",
+   "nombre",
+   "ocupacion"
+  ],
+  "filas": [
+   [
+    1,
+    "Rodrigo Salas",
+    "exguardia del museo"
+   ],
+   [
+    2,
+    "Tomás Ibarra",
+    "repartidor de flores"
+   ],
+   [
+    3,
+    "Lucía Méndez",
+    "maestra"
+   ],
+   [
+    4,
+    "Andrés Paredes",
+    "taxista"
+   ],
+   [
+    5,
+    "Sofía Ramos",
+    "doctora"
+   ],
+   [
+    6,
+    "Jorge Lara",
+    "panadero"
+   ]
+  ]
+ },
+ "camaras": {
+  "columnas": [
+   "id",
+   "placa",
+   "lugar",
+   "fecha",
+   "hora"
+  ],
+  "filas": [
+   [
+    1,
+    "JKL-482",
+    "Museo Central",
+    "2026-10-10",
+    "22:10"
+   ],
+   [
+    2,
+    "JKL-482",
+    "Museo Central",
+    "2026-10-11",
+    "22:45"
+   ],
+   [
+    3,
+    "JKL-482",
+    "Museo Central",
+    "2026-10-12",
+    "23:05"
+   ],
+   [
+    4,
+    "JKL-482",
+    "Mercado del Puerto",
+    "2026-10-13",
+    "19:00"
+   ],
+   [
+    5,
+    "JKL-482",
+    "Museo Central",
+    "2026-10-13",
+    "22:30"
+   ],
+   [
+    6,
+    "JKL-105",
+    "Museo Central",
+    "2026-10-14",
+    "18:20"
+   ],
+   [
+    7,
+    "MNP-204",
+    "Museo Central",
+    "2026-10-14",
+    "21:05"
+   ],
+   [
+    8,
+    "JKL-917",
+    "Museo Central",
+    "2026-10-14",
+    "23:30"
+   ],
+   [
+    9,
+    "RST-731",
+    "Museo Central",
+    "2026-10-14",
+    "23:28"
+   ],
+   [
+    10,
+    "JKL-482",
+    "Museo Central",
+    "2026-10-14",
+    "23:52"
+   ],
+   [
+    11,
+    "JKL-330",
+    "Mercado del Puerto",
+    "2026-10-14",
+    "23:30"
+   ],
+   [
+    12,
+    "JKL-917",
+    "Centro Comercial",
+    "2026-10-14",
+    "23:38"
+   ]
+  ]
+ }
+}

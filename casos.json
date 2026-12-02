@@ -1,0 +1,2783 @@
+{
+ "narrador": [
+  "En Puerto Índice todo queda registrado en el archivo de la policía.",
+  "Anoche hubo un robo en el Museo Central, y nadie vio nada.",
+  "Ayudarás a la inspectora Vega a resolverlo, haciéndole preguntas al archivo con SQL."
+ ],
+ "palabras": {
+  "SELECT": {
+   "nombre": "SELECT",
+   "que": "Dice que quieres ver algo.",
+   "donde": "Siempre al principio.",
+   "ejemplo": "SELECT * FROM libros"
+  },
+  "*": {
+   "nombre": "*",
+   "que": "Significa «todas las columnas».",
+   "donde": "Después de SELECT.",
+   "ejemplo": "SELECT * FROM libros"
+  },
+  "FROM": {
+   "nombre": "FROM",
+   "que": "Dice de qué carpeta salen los datos.",
+   "donde": "Antes del nombre de la carpeta.",
+   "ejemplo": "SELECT * FROM libros"
+  },
+  "WHERE": {
+   "nombre": "WHERE",
+   "que": "Deja solo las filas que cumplen una condición.",
+   "donde": "Después de la carpeta.",
+   "ejemplo": "... FROM libros WHERE autor = 'Rulfo'"
+  },
+  "=": {
+   "nombre": "=",
+   "que": "Compara: «que sea igual a».",
+   "donde": "Entre la columna y el valor.",
+   "ejemplo": "autor = 'Rulfo'"
+  },
+  "valores": {
+   "nombre": "Valores entre comillas",
+   "que": "Los textos y las fechas van entre comillas simples; las fechas, año-mes-día.",
+   "donde": "Después del operador.",
+   "ejemplo": "'Rulfo', '2026-10-13'"
+  },
+  "columnas_coma": {
+   "nombre": "Columnas con coma",
+   "que": "Puedes elegir solo algunas columnas, separadas por coma.",
+   "donde": "Después de SELECT, en lugar de *.",
+   "ejemplo": "SELECT titulo, autor FROM libros"
+  },
+  "LIKE": {
+   "nombre": "LIKE",
+   "que": "Busca textos que se parecen a un patrón, no iguales.",
+   "donde": "En lugar de =.",
+   "ejemplo": "titulo LIKE 'El%'"
+  },
+  "%": {
+   "nombre": "%",
+   "que": "Significa «lo que sea» en esa parte del texto.",
+   "donde": "Dentro del valor de LIKE.",
+   "ejemplo": "'El%'"
+  },
+  "AND": {
+   "nombre": "AND",
+   "que": "Une dos condiciones; la fila debe cumplir las dos.",
+   "donde": "Entre dos condiciones del WHERE.",
+   "ejemplo": "autor = 'Rulfo' AND genero = 'cuento'"
+  },
+  "><": {
+   "nombre": "> y <",
+   "que": "Mayor que y menor que; con horas, más tarde y más temprano.",
+   "donde": "Entre la columna y el valor.",
+   "ejemplo": "paginas > 300"
+  },
+  "ORDER BY": {
+   "nombre": "ORDER BY",
+   "que": "Ordena el resultado por una columna.",
+   "donde": "Al final de la consulta.",
+   "ejemplo": "ORDER BY paginas"
+  },
+  "DESC": {
+   "nombre": "DESC",
+   "que": "Ordena de mayor a menor.",
+   "donde": "Después de la columna de ORDER BY.",
+   "ejemplo": "ORDER BY paginas DESC"
+  },
+  "LIMIT": {
+   "nombre": "LIMIT",
+   "que": "Cuántas filas mostrar.",
+   "donde": "Al final de todo.",
+   "ejemplo": "LIMIT 1"
+  },
+  "COUNT(*)": {
+   "nombre": "COUNT(*)",
+   "que": "Cuenta las filas en lugar de mostrarlas.",
+   "donde": "Después de SELECT, en lugar de las columnas.",
+   "ejemplo": "SELECT COUNT(*) FROM libros"
+  },
+  "conectadas": {
+   "nombre": "Carpetas conectadas",
+   "que": "Una columna como id_dueno guarda el id de una fila de otra carpeta.",
+   "donde": "—",
+   "ejemplo": "libros.id_autor → autores.id"
+  },
+  "carpeta.columna": {
+   "nombre": "carpeta.columna",
+   "que": "Dice de qué carpeta es una columna cuando hay dos.",
+   "donde": "En lugar del nombre solo de la columna.",
+   "ejemplo": "autores.nombre"
+  },
+  "INNER JOIN": {
+   "nombre": "INNER JOIN",
+   "que": "Une una segunda carpeta a la consulta.",
+   "donde": "Después de FROM y la primera carpeta.",
+   "ejemplo": "FROM libros INNER JOIN autores"
+  },
+  "ON": {
+   "nombre": "ON",
+   "que": "Dice qué columnas conectan las dos carpetas.",
+   "donde": "Justo después de la segunda carpeta.",
+   "ejemplo": "ON libros.id_autor = autores.id"
+  }
+ },
+ "general": {
+  "carpeta": "Una carpeta es una tabla del archivo de la comisaría. Va después de FROM.",
+  "columna": "Una columna es un dato que tiene cada carpeta, como lugar o placa. Revisa en tu Expediente qué columnas tiene la carpeta.",
+  "valor": "Un valor es lo que buscas: los textos y las fechas van entre comillas simples."
+ },
+ "columnas_de": {
+  "reportes": [
+   "id",
+   "fecha",
+   "lugar",
+   "descripcion"
+  ],
+  "vehiculos": [
+   "placa",
+   "modelo",
+   "color",
+   "id_dueno"
+  ],
+  "personas": [
+   "id",
+   "nombre",
+   "ocupacion"
+  ],
+  "camaras": [
+   "id",
+   "placa",
+   "lugar",
+   "fecha",
+   "hora"
+  ]
+ },
+ "casos": [
+  {
+   "id": 1,
+   "titulo": "Primer día",
+   "lugar": "Oficina de Vega",
+   "fondo": "oficina",
+   "guiado": true,
+   "cartela": "A la mañana siguiente, en el Departamento de Investigación.",
+   "expedientes": [
+    "reportes"
+   ],
+   "entrada": [
+    "Hola, {nombre}. Soy la inspectora Vega. Anoche robaron una estatuilla del Museo Central.",
+    "Todo lo de la comisaría queda guardado en carpetas. Te enseño a hacerles preguntas."
+   ],
+   "cierre": [
+    "Primera pista asegurada. Buscamos un auto rojo con una placa que empieza con JKL… y alguien sabe quién lo maneja."
+   ],
+   "evidencia_cierre": "Testimonio: auto rojo, placa JKL",
+   "pasos": [
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "Muestra todos los reportes de la semana.",
+     "inicio": "Vamos a armar tu primera consulta. Una consulta es una pregunta que le haces a los archivos de la comisaría. Te explico pieza por pieza.",
+     "ejemplo": "SELECT * FROM libros → muestra todos los libros, con todas sus columnas.",
+     "tramos": [
+      {
+       "tipo": "pieza",
+       "huecos": [
+        0
+       ],
+       "explica": "Toda consulta empieza con `SELECT`. Es una palabra reservada: le dice a la base de datos que quieres ver algo.",
+       "indica": "Arrastra `SELECT` del cajón Reservadas al primer hueco.",
+       "marca": "SELECT",
+       "n": 1,
+       "palabras": [
+        "SELECT"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        1
+       ],
+       "explica": "Después de `SELECT` va lo que quieres ver: las columnas. El asterisco `*` significa «todas las columnas». Queremos los reportes completos.",
+       "indica": "Coloca el `*` en el segundo hueco.",
+       "marca": "*",
+       "n": 1,
+       "palabras": [
+        "*"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        2
+       ],
+       "explica": "`FROM` significa «de dónde»: dice de qué carpeta salen los datos. Va justo antes del nombre de la carpeta.",
+       "indica": "Ahora coloca `FROM` en el tercer hueco.",
+       "marca": "FROM",
+       "n": 1,
+       "palabras": [
+        "FROM"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        3
+       ],
+       "explica": "Todo lo de la comisaría está guardado en carpetas. Los reportes de la semana están en la carpeta `reportes`; puedes verla en tu Expediente.",
+       "indica": "Abre el cajón Carpetas y coloca `reportes` en el último hueco.",
+       "marca": "libros",
+       "n": 1,
+       "palabras": [],
+       "abre": "carpetas"
+      }
+     ],
+     "al_completar": "Tu primera consulta dice: «muestra todas las columnas de la carpeta reportes». Presiona Ejecutar para hacer la pregunta.",
+     "pistas": [
+      "Queremos ver todos los reportes de la semana, completos, sin dejar fuera ninguno.",
+      "`SELECT * FROM libros` trae todos los libros de la carpeta libros, con todas sus columnas."
+     ],
+     "descubrimiento": "Hay 6 reportes esta semana. Uno es del Museo Central: ahí empieza nuestro caso.",
+     "vega": "",
+     "evidencia": "Reporte del Museo Central · 14 de octubre",
+     "destacar": [
+      "Museo Central"
+     ],
+     "anota": "Anoté `SELECT`, `*` y `FROM` en tu Expediente.",
+     "palabras_extra": [],
+     "sospechosos": [],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "*",
+      "FROM",
+      "reportes"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "reservadas",
+      "carpetas"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "*",
+       "FROM",
+       "reportes"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "id",
+       "fecha",
+       "lugar",
+       "descripcion"
+      ],
+      "filas": [
+       [
+        1,
+        "2026-10-12",
+        "Parque Alameda",
+        "Se reportó una bicicleta perdida."
+       ],
+       [
+        2,
+        "2026-10-12",
+        "Mercado del Puerto",
+        "Robo de fruta en un puesto."
+       ],
+       [
+        3,
+        "2026-10-13",
+        "Biblioteca Municipal",
+        "Ventana rota durante la noche."
+       ],
+       [
+        4,
+        "2026-10-13",
+        "Estación del Tren",
+        "Maleta olvidada en el andén."
+       ],
+       [
+        5,
+        "2026-10-14",
+        "Museo Central",
+        "Robo de una estatuilla a las 23:40. Una testigo vio un auto rojo con placa JKL."
+       ],
+       [
+        6,
+        "2026-10-15",
+        "Calle Faro",
+        "Perro extraviado."
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "Encuentra el reporte del robo en el Museo Central.",
+     "inicio": "Primero arma lo que ya sabes: muestra todos los reportes, como en el paso anterior. Después te explico lo nuevo.",
+     "ejemplo": "SELECT * FROM libros WHERE autor = 'Rulfo' → muestra solo los libros de Rulfo.",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "texto": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        4
+       ],
+       "explica": "Ahora lo nuevo. `WHERE` significa «donde»: sirve para quedarte solo con las filas que cumplen una condición. Va después de la carpeta.",
+       "indica": "Coloca `WHERE` después de `reportes`.",
+       "marca": "WHERE",
+       "n": 1,
+       "palabras": [
+        "WHERE"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        5
+       ],
+       "explica": "Después de `WHERE` va la columna por la que vamos a filtrar. Aquí filtramos por la columna `lugar`, que dice dónde pasó cada reporte.",
+       "indica": "Del cajón Columnas, coloca `lugar` después de `WHERE`.",
+       "marca": "autor",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        6
+       ],
+       "explica": "Luego va el operador: dice cómo comparar la columna con el valor. El `=` significa «que sea igual a»: nos quedamos con los reportes cuyo lugar sea igual al que buscamos.",
+       "indica": "Del cajón Operadores, coloca el `=`.",
+       "marca": "=",
+       "n": 1,
+       "palabras": [
+        "="
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        7
+       ],
+       "explica": "Por último, el valor que buscas. Los textos y las fechas van entre comillas simples: `'así'`.",
+       "indica": "Del cajón Valores, coloca `'Museo Central'`.",
+       "marca": "'Rulfo'",
+       "n": 1,
+       "palabras": [
+        "valores"
+       ],
+       "abre": ""
+      }
+     ],
+     "al_completar": "Tu consulta dice: «muestra todos los reportes donde el lugar sea igual a Museo Central». Ejecútala.",
+     "pistas": [
+      "De todos los reportes, solo nos interesa el que ocurrió en el Museo Central.",
+      "`SELECT * FROM libros WHERE autor = 'Rulfo'` trae solo los libros cuyo autor es Rulfo."
+     ],
+     "descubrimiento": "Robaron una estatuilla a las 23:40. Una testigo vio huir un auto rojo con placa que empieza con JKL.",
+     "vega": "",
+     "evidencia": "Testimonio: auto rojo, placa que empieza con JKL",
+     "destacar": [
+      "23:40",
+      "auto rojo",
+      "JKL"
+     ],
+     "anota": "Anoté `WHERE`, `=` y las comillas en tu Expediente.",
+     "palabras_extra": [],
+     "sospechosos": [],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "*",
+      "FROM",
+      "reportes",
+      "WHERE",
+      "lugar",
+      "=",
+      "'Museo Central'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "*",
+       "FROM",
+       "reportes",
+       "WHERE",
+       "lugar",
+       "=",
+       "'Museo Central'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "id",
+       "fecha",
+       "lugar",
+       "descripcion"
+      ],
+      "filas": [
+       [
+        5,
+        "2026-10-14",
+        "Museo Central",
+        "Robo de una estatuilla a las 23:40. Una testigo vio un auto rojo con placa JKL."
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "Para el informe del jefe, muestra solo el lugar y la descripción de todos los reportes.",
+     "inicio": "El jefe no quiere la tabla completa. Empieza la consulta como siempre; cuando llegues a lo que quieres ver, te explico el cambio.",
+     "ejemplo": "SELECT titulo, autor FROM libros → muestra solo el título y el autor de cada libro.",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0
+       ],
+       "texto": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        1,
+        2,
+        3
+       ],
+       "explica": "En lugar de `*` puedes poner solo las columnas que quieres ver, separadas por coma. Así la respuesta es más corta y fácil de leer.",
+       "indica": "Del cajón Columnas, coloca `lugar`, luego la coma y luego `descripcion`.",
+       "marca": "titulo, autor",
+       "n": 1,
+       "palabras": [
+        "columnas_coma"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "orienta",
+       "huecos": [
+        4,
+        5
+       ],
+       "texto": "Termina la consulta como siempre: ¿de qué carpeta salen los datos?"
+      }
+     ],
+     "al_completar": "Tu consulta dice: «muestra el lugar y la descripción de todos los reportes». Ejecútala.",
+     "pistas": [
+      "No queremos todas las columnas: solo dónde pasó cada reporte y qué pasó.",
+      "`SELECT titulo, autor FROM libros` trae solo esas dos columnas de cada libro."
+     ],
+     "descubrimiento": "Así se lee mejor: de los 6 reportes, el único robo grande es el del Museo Central.",
+     "vega": "",
+     "evidencia": "Informe para el jefe: un solo robo grande en la semana",
+     "destacar": [
+      "Museo Central"
+     ],
+     "anota": "Anoté en tu Expediente cómo elegir columnas.",
+     "palabras_extra": [],
+     "sospechosos": [],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "lugar",
+      ",",
+      "descripcion",
+      "FROM",
+      "reportes"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "lugar",
+       ",",
+       "descripcion",
+       "FROM",
+       "reportes"
+      ],
+      [
+       "SELECT",
+       "descripcion",
+       ",",
+       "lugar",
+       "FROM",
+       "reportes"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "lugar",
+       "descripcion"
+      ],
+      "filas": [
+       [
+        "Parque Alameda",
+        "Se reportó una bicicleta perdida."
+       ],
+       [
+        "Mercado del Puerto",
+        "Robo de fruta en un puesto."
+       ],
+       [
+        "Biblioteca Municipal",
+        "Ventana rota durante la noche."
+       ],
+       [
+        "Estación del Tren",
+        "Maleta olvidada en el andén."
+       ],
+       [
+        "Museo Central",
+        "Robo de una estatuilla a las 23:40. Una testigo vio un auto rojo con placa JKL."
+       ],
+       [
+        "Calle Faro",
+        "Perro extraviado."
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "practica",
+     "objetivo": "¿El ladrón actuó antes? Muestra el lugar y la descripción de los reportes del 13 de octubre, el día anterior al robo.",
+     "inicio": "Esta la resuelves tú solo. Si te atoras, tienes tu Expediente y las pistas.",
+     "ejemplo": "",
+     "tramos": [],
+     "al_completar": "",
+     "pistas": [
+      "Solo los reportes del 13 de octubre, y de ellos solo el lugar y la descripción.",
+      "`SELECT titulo, autor FROM libros WHERE genero = 'novela'` trae el título y el autor solo de las novelas."
+     ],
+     "descubrimiento": "El día anterior no pasó nada parecido: una ventana rota y una maleta olvidada. El robo del museo fue planeado para esa noche. Hay que seguir al auto rojo.",
+     "vega": "¡Tu primera consulta sin ayuda! Ya puedes buscar en los archivos tú solo.",
+     "evidencia": "13 de octubre: nada relacionado",
+     "destacar": [
+      "Ventana rota",
+      "Maleta olvidada"
+     ],
+     "anota": "",
+     "palabras_extra": [],
+     "sospechosos": [],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "lugar",
+      ",",
+      "descripcion",
+      "FROM",
+      "reportes",
+      "WHERE",
+      "fecha",
+      "=",
+      "'2026-10-13'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "lugar",
+       ",",
+       "descripcion",
+       "FROM",
+       "reportes",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-13'"
+      ],
+      [
+       "SELECT",
+       "descripcion",
+       ",",
+       "lugar",
+       "FROM",
+       "reportes",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-13'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "lugar",
+       "descripcion"
+      ],
+      "filas": [
+       [
+        "Biblioteca Municipal",
+        "Ventana rota durante la noche."
+       ],
+       [
+        "Estación del Tren",
+        "Maleta olvidada en el andén."
+       ]
+      ]
+     }
+    }
+   ],
+   "bandeja": {
+    "reservadas": [
+     "SELECT",
+     "FROM",
+     "WHERE"
+    ],
+    "carpetas": [
+     "reportes"
+    ],
+    "columnas": [
+     "*",
+     "lugar",
+     "descripcion",
+     "fecha",
+     "id",
+     ","
+    ],
+    "operadores": [
+     "="
+    ],
+    "valores": [
+     "'Museo Central'",
+     "'2026-10-13'"
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "titulo": "La placa incompleta",
+   "lugar": "Museo Central",
+   "fondo": "museo",
+   "guiado": false,
+   "cartela": "Esa tarde, en el Museo Central.",
+   "expedientes": [
+    "vehiculos",
+    "camaras"
+   ],
+   "entrada": [
+    "Ya estamos en el museo. La testigo vio un auto rojo, pero solo recuerda que la placa empieza con JKL.",
+    "Lo que ya sabes lo armas tú; lo nuevo te lo explico pieza por pieza. Tu Expediente tiene las carpetas de autos y cámaras."
+   ],
+   "cierre": [
+    "El JKL-482 estuvo en el museo justo después del robo… pero el JKL-917 también pasó esa noche. ¿Quién maneja cada auto?"
+   ],
+   "evidencia_cierre": "JKL-482 · último en pasar",
+   "pasos": [
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "Busca los autos cuya placa empieza con JKL. Muestra placa, modelo y color.",
+     "inicio": "La testigo solo vio el principio de la placa: JKL. Arma lo que ya sabes; después te explico cómo buscar lo que empieza con algo.",
+     "ejemplo": "SELECT titulo FROM libros WHERE titulo LIKE 'El%' → muestra los libros cuyo título empieza con «El»: El llano en llamas, El túnel…",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "texto": "Arma lo que ya sabes: las columnas que pide el objetivo, de la carpeta `vehiculos`, y luego `WHERE`."
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        9
+       ],
+       "explica": "Después de `WHERE` va la columna que vamos a revisar. Esta vez filtramos por la columna `placa`.",
+       "indica": "Del cajón Columnas, coloca `placa` después de `WHERE`.",
+       "marca": "titulo",
+       "n": 2,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        10
+       ],
+       "explica": "El operador dice cómo comparar la columna con el valor. Con `=` buscas un texto exacto; para buscar lo que empieza con algo se usa `LIKE`.",
+       "indica": "Del cajón Operadores, coloca `LIKE`.",
+       "marca": "LIKE",
+       "n": 1,
+       "palabras": [
+        "LIKE"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        11
+       ],
+       "explica": "El `%` significa «lo que sea después». `'JKL%'` encuentra todas las placas que empiezan con JKL.",
+       "indica": "Del cajón Valores, coloca `'JKL%'`.",
+       "marca": "'El%'",
+       "n": 1,
+       "palabras": [
+        "%"
+       ],
+       "abre": ""
+      }
+     ],
+     "al_completar": "Tu consulta dice: «muestra placa, modelo y color de los vehículos cuya placa empieza con JKL». Ejecútala.",
+     "pistas": [
+      "No conocemos la placa completa: queremos todos los autos cuya placa empieza con JKL, sin importar lo que siga.",
+      "`SELECT titulo FROM libros WHERE titulo LIKE 'El%'` trae todos los libros que empiezan con «El»."
+     ],
+     "descubrimiento": "Hay 4 autos con placa JKL. Necesitamos reducir la lista.",
+     "vega": "¿Cuatro autos? Demasiados. Hay que reducir la lista.",
+     "evidencia": "4 autos con placa JKL",
+     "destacar": [
+      "JKL"
+     ],
+     "anota": "Anoté `LIKE` y `%` en tu Expediente.",
+     "palabras_extra": [],
+     "sospechosos": [
+      {
+       "accion": "aparecen",
+       "placas": [
+        "JKL-482",
+        "JKL-917",
+        "JKL-105",
+        "JKL-330"
+       ]
+      }
+     ],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "placa",
+      ",",
+      "modelo",
+      ",",
+      "color",
+      "FROM",
+      "vehiculos",
+      "WHERE",
+      "placa",
+      "LIKE",
+      "'JKL%'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "modelo",
+       ",",
+       "color",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "LIKE",
+       "'JKL%'"
+      ],
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "color",
+       ",",
+       "modelo",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "LIKE",
+       "'JKL%'"
+      ],
+      [
+       "SELECT",
+       "modelo",
+       ",",
+       "placa",
+       ",",
+       "color",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "LIKE",
+       "'JKL%'"
+      ],
+      [
+       "SELECT",
+       "modelo",
+       ",",
+       "color",
+       ",",
+       "placa",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "LIKE",
+       "'JKL%'"
+      ],
+      [
+       "SELECT",
+       "color",
+       ",",
+       "placa",
+       ",",
+       "modelo",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "LIKE",
+       "'JKL%'"
+      ],
+      [
+       "SELECT",
+       "color",
+       ",",
+       "modelo",
+       ",",
+       "placa",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "LIKE",
+       "'JKL%'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "placa",
+       "modelo",
+       "color"
+      ],
+      "filas": [
+       [
+        "JKL-482",
+        "Sedán",
+        "rojo"
+       ],
+       [
+        "JKL-917",
+        "Coupé",
+        "rojo"
+       ],
+       [
+        "JKL-105",
+        "Camioneta",
+        "azul"
+       ],
+       [
+        "JKL-330",
+        "Taxi",
+        "negro"
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "De los autos con placa JKL, quédate solo con los rojos. Muestra placa y modelo.",
+     "inicio": "La testigo dijo que el auto era rojo. Ahora necesitamos dos condiciones a la vez.",
+     "ejemplo": "SELECT titulo FROM libros WHERE autor = 'Rulfo' AND genero = 'cuento' → solo los cuentos de Rulfo.",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "texto": "Arma la búsqueda de las placas JKL, como antes, pero solo con placa y modelo."
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        10
+       ],
+       "explica": "`AND` une dos condiciones: la fila tiene que cumplir las dos. Va después de la primera condición.",
+       "indica": "Del cajón Reservadas, coloca `AND` al final.",
+       "marca": "AND",
+       "n": 1,
+       "palabras": [
+        "AND"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        11
+       ],
+       "explica": "La segunda condición revisa otra columna. Esta vez filtramos por `color`.",
+       "indica": "Del cajón Columnas, coloca `color` después de `AND`.",
+       "marca": "genero",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        12
+       ],
+       "explica": "Aquí no hace falta `LIKE`: buscamos el color exacto, así que usamos `=`, «que sea igual a».",
+       "indica": "Del cajón Operadores, coloca el `=`.",
+       "marca": "=",
+       "n": 2,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        13
+       ],
+       "explica": "El valor que buscamos, entre comillas porque es texto.",
+       "indica": "Del cajón Valores, coloca `'rojo'`.",
+       "marca": "'cuento'",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      }
+     ],
+     "al_completar": "Tu consulta dice: «placa y modelo de los vehículos con placa JKL y color rojo». Ejecútala.",
+     "pistas": [
+      "Autos que cumplan dos cosas al mismo tiempo: placa que empieza con JKL y color rojo.",
+      "`SELECT titulo FROM libros WHERE autor = 'Rulfo' AND genero = 'cuento'` trae solo lo que cumple las dos condiciones."
+     ],
+     "descubrimiento": "Quedan 2 sospechosos: JKL-482 y JKL-917.",
+     "vega": "Dos autos rojos… uno de ellos nos va a llevar al ladrón. Veamos qué captaron las cámaras.",
+     "evidencia": "Quedan 2 autos rojos: JKL-482 y JKL-917",
+     "destacar": [
+      "rojo"
+     ],
+     "anota": "Anoté `AND` en tu Expediente.",
+     "palabras_extra": [],
+     "sospechosos": [
+      {
+       "accion": "descartar",
+       "placas": [
+        "JKL-105",
+        "JKL-330"
+       ],
+       "nota": "no es rojo"
+      }
+     ],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "placa",
+      ",",
+      "modelo",
+      "FROM",
+      "vehiculos",
+      "WHERE",
+      "placa",
+      "LIKE",
+      "'JKL%'",
+      "AND",
+      "color",
+      "=",
+      "'rojo'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "modelo",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "LIKE",
+       "'JKL%'",
+       "AND",
+       "color",
+       "=",
+       "'rojo'"
+      ],
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "modelo",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "color",
+       "=",
+       "'rojo'",
+       "AND",
+       "placa",
+       "LIKE",
+       "'JKL%'"
+      ],
+      [
+       "SELECT",
+       "modelo",
+       ",",
+       "placa",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "LIKE",
+       "'JKL%'",
+       "AND",
+       "color",
+       "=",
+       "'rojo'"
+      ],
+      [
+       "SELECT",
+       "modelo",
+       ",",
+       "placa",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "color",
+       "=",
+       "'rojo'",
+       "AND",
+       "placa",
+       "LIKE",
+       "'JKL%'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "placa",
+       "modelo"
+      ],
+      "filas": [
+       [
+        "JKL-482",
+        "Sedán"
+       ],
+       [
+        "JKL-917",
+        "Coupé"
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {
+      "vehiculos": "La hora no está en vehiculos. ¿Qué carpeta la tiene?"
+     },
+     "tipo": "guiado",
+     "objetivo": "¿Qué autos captaron las cámaras después de las 23:00? Muestra placa y hora.",
+     "inicio": "Hay una carpeta nueva en tu Expediente: las cámaras de la ciudad. Ábrela y mira qué columnas tiene.",
+     "ejemplo": "SELECT titulo FROM libros WHERE paginas > 300 → solo los libros de más de 300 páginas.",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "texto": "Arma lo que ya sabes con la carpeta nueva: placa y hora de `camaras`, y luego `WHERE`."
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        7
+       ],
+       "explica": "Ahora filtramos por la columna `hora`, que dice a qué hora pasó cada auto.",
+       "indica": "Del cajón Columnas, coloca `hora` después de `WHERE`.",
+       "marca": "paginas",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        8
+       ],
+       "explica": "Este operador es nuevo. `>` significa «mayor que» y `<`, «menor que». Con horas, «mayor» es «más tarde»: `'23:15'` es mayor que `'23:00'`.",
+       "indica": "Del cajón Operadores, coloca `>`.",
+       "marca": ">",
+       "n": 1,
+       "palabras": [
+        "><"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        9
+       ],
+       "explica": "Las horas se escriben entre comillas, con horas y minutos: `'23:00'`.",
+       "indica": "Del cajón Valores, coloca `'23:00'`.",
+       "marca": "300",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      }
+     ],
+     "al_completar": "Tu consulta dice: «placa y hora de las cámaras donde la hora sea mayor que las 23:00». Ejecútala.",
+     "pistas": [
+      "No queremos las horas iguales a las 23:00, sino las que vienen después.",
+      "`SELECT titulo FROM libros WHERE paginas > 300` trae solo los libros con más de 300 páginas."
+     ],
+     "descubrimiento": "Esa semana, las cámaras registraron 6 pasos de autos después de las 23:00 en toda la ciudad. Hay que quedarnos solo con los del museo, la noche del robo.",
+     "vega": "",
+     "evidencia": "Cámaras: 6 registros después de las 23:00",
+     "destacar": [
+      "23:"
+     ],
+     "anota": "Anoté `>` y `<` en tu Expediente.",
+     "palabras_extra": [],
+     "sospechosos": [],
+     "abre": "carpetas:camaras",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "placa",
+      ",",
+      "hora",
+      "FROM",
+      "camaras",
+      "WHERE",
+      "hora",
+      ">",
+      "'23:00'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "hora",
+       ">",
+       "'23:00'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "hora",
+       ">",
+       "'23:00'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "placa",
+       "hora"
+      ],
+      "filas": [
+       [
+        "JKL-482",
+        "23:05"
+       ],
+       [
+        "JKL-917",
+        "23:30"
+       ],
+       [
+        "RST-731",
+        "23:28"
+       ],
+       [
+        "JKL-482",
+        "23:52"
+       ],
+       [
+        "JKL-330",
+        "23:30"
+       ],
+       [
+        "JKL-917",
+        "23:38"
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "reto",
+     "objetivo": "¿Qué autos captaron las cámaras del Museo Central el 14 de octubre después de las 23:00? Muestra placa y hora.",
+     "inicio": "Ya tienes todas las piezas. Este lo resuelves tú solo.",
+     "ejemplo": "",
+     "tramos": [],
+     "al_completar": "",
+     "pistas": [
+      "Tres condiciones a la vez: que sea en el Museo Central, el 14 de octubre y después de las 23:00.",
+      "`SELECT titulo FROM libros WHERE autor = 'Rulfo' AND genero = 'cuento' AND paginas > 100` une tres condiciones con dos `AND`."
+     ],
+     "descubrimiento": "Pasaron 3 autos después de las 23:00, entre ellos los dos sospechosos.",
+     "vega": "¡Tres condiciones sin ayuda! Ya piensas como detective.",
+     "evidencia": "En el museo esa noche: JKL-917 (23:30) y JKL-482 (23:52)",
+     "destacar": [
+      "JKL-917",
+      "JKL-482"
+     ],
+     "anota": "",
+     "palabras_extra": [],
+     "sospechosos": [
+      {
+       "accion": "marcar",
+       "placas": [
+        "JKL-482",
+        "JKL-917"
+       ],
+       "nota": "en el museo esa noche"
+      }
+     ],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "placa",
+      ",",
+      "hora",
+      "FROM",
+      "camaras",
+      "WHERE",
+      "lugar",
+      "=",
+      "'Museo Central'",
+      "AND",
+      "fecha",
+      "=",
+      "'2026-10-14'",
+      "AND",
+      "hora",
+      ">",
+      "'23:00'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "hora",
+       ">",
+       "'23:00'"
+      ],
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "hora",
+       ">",
+       "'23:00'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'"
+      ],
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "hora",
+       ">",
+       "'23:00'"
+      ],
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "hora",
+       ">",
+       "'23:00'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'"
+      ],
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "hora",
+       ">",
+       "'23:00'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'"
+      ],
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "hora",
+       ">",
+       "'23:00'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "hora",
+       ">",
+       "'23:00'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "hora",
+       ">",
+       "'23:00'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "hora",
+       ">",
+       "'23:00'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "hora",
+       ">",
+       "'23:00'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "hora",
+       ">",
+       "'23:00'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "hora",
+       ">",
+       "'23:00'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "placa",
+       "hora"
+      ],
+      "filas": [
+       [
+        "JKL-917",
+        "23:30"
+       ],
+       [
+        "RST-731",
+        "23:28"
+       ],
+       [
+        "JKL-482",
+        "23:52"
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "Averigua cuál fue el último auto en pasar por el museo esa noche.",
+     "inicio": "El robo fue a las 23:40. Quiero saber quién pasó al último.",
+     "ejemplo": "SELECT titulo, paginas FROM libros ORDER BY paginas DESC LIMIT 1 → el libro más largo.",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "texto": "Primero arma los autos que pasaron por el museo el 14 de octubre, como ya sabes."
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        14
+       ],
+       "explica": "`ORDER BY` ordena el resultado. Va al final de la consulta, después de las condiciones.",
+       "indica": "Del cajón Reservadas, coloca `ORDER BY` al final.",
+       "marca": "ORDER BY",
+       "n": 1,
+       "palabras": [
+        "ORDER BY"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        15
+       ],
+       "explica": "Después de `ORDER BY` va la columna por la que quieres ordenar. Queremos ordenar por `hora`.",
+       "indica": "Del cajón Columnas, coloca `hora` después de `ORDER BY`.",
+       "marca": "paginas",
+       "n": 2,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        16
+       ],
+       "explica": "`DESC` ordena de mayor a menor; con horas, de la más tarde a la más temprana. Así el último auto queda arriba.",
+       "indica": "Del cajón Reservadas, coloca `DESC` después de `hora`.",
+       "marca": "DESC",
+       "n": 1,
+       "palabras": [
+        "DESC"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        17
+       ],
+       "explica": "`LIMIT` dice cuántas filas quieres ver.",
+       "indica": "Del cajón Reservadas, coloca `LIMIT` al final.",
+       "marca": "LIMIT",
+       "n": 1,
+       "palabras": [
+        "LIMIT"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        18
+       ],
+       "explica": "Solo queremos la primera fila. Los números van sin comillas.",
+       "indica": "Del cajón Valores, coloca el `1`.",
+       "marca": "1",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      }
+     ],
+     "al_completar": "Tu consulta dice: «los autos del museo esa noche, ordenados de la hora más tarde a la más temprana, y solo el primero». Ejecútala.",
+     "pistas": [
+      "Ordena los autos de esa noche del más tarde al más temprano, y quédate solo con el primero.",
+      "`SELECT titulo, paginas FROM libros ORDER BY paginas DESC LIMIT 1` ordena de mayor a menor y deja solo el primero: el libro más largo."
+     ],
+     "descubrimiento": "El último auto fue el JKL-482, a las 23:52, poco después del robo.",
+     "vega": "El JKL-482 pasó al último, doce minutos después del robo.",
+     "evidencia": "JKL-482 · último en pasar",
+     "destacar": [
+      "JKL-482",
+      "23:52"
+     ],
+     "anota": "Anoté `ORDER BY`, `DESC` y `LIMIT` en tu Expediente.",
+     "palabras_extra": [],
+     "sospechosos": [
+      {
+       "accion": "marcar",
+       "placas": [
+        "JKL-482"
+       ],
+       "nota": "último en pasar"
+      }
+     ],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "placa",
+      ",",
+      "hora",
+      "FROM",
+      "camaras",
+      "WHERE",
+      "lugar",
+      "=",
+      "'Museo Central'",
+      "AND",
+      "fecha",
+      "=",
+      "'2026-10-14'",
+      "ORDER BY",
+      "hora",
+      "DESC",
+      "LIMIT",
+      "1"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores",
+      "reservadas",
+      "columnas",
+      "reservadas",
+      "reservadas",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "ORDER BY",
+       "hora",
+       "DESC",
+       "LIMIT",
+       "1"
+      ],
+      [
+       "SELECT",
+       "placa",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "ORDER BY",
+       "hora",
+       "DESC",
+       "LIMIT",
+       "1"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "ORDER BY",
+       "hora",
+       "DESC",
+       "LIMIT",
+       "1"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "placa",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "ORDER BY",
+       "hora",
+       "DESC",
+       "LIMIT",
+       "1"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "placa",
+       "hora"
+      ],
+      "filas": [
+       [
+        "JKL-482",
+        "23:52"
+       ]
+      ]
+     }
+    }
+   ],
+   "bandeja": {
+    "reservadas": [
+     "SELECT",
+     "FROM",
+     "WHERE",
+     "AND",
+     "ORDER BY",
+     "DESC",
+     "LIMIT"
+    ],
+    "carpetas": [
+     "vehiculos",
+     "camaras"
+    ],
+    "columnas": [
+     "placa",
+     "modelo",
+     "color",
+     "hora",
+     "lugar",
+     "fecha",
+     "id_dueno",
+     ","
+    ],
+    "operadores": [
+     "LIKE",
+     "=",
+     ">",
+     "<"
+    ],
+    "valores": [
+     "'JKL%'",
+     "'rojo'",
+     "'23:00'",
+     "'Museo Central'",
+     "'2026-10-14'",
+     "1"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "titulo": "El dueño del auto",
+   "lugar": "Archivo Central",
+   "fondo": "archivo",
+   "guiado": false,
+   "cartela": "Al anochecer, en el Archivo Central.",
+   "expedientes": [
+    "camaras",
+    "vehiculos",
+    "personas"
+   ],
+   "entrada": [
+    "Este es el Archivo Central: aquí se guarda de quién es cada auto.",
+    "Antes de acusar a alguien, revisemos bien a nuestros dos sospechosos."
+   ],
+   "cierre": [
+    "Lo tenemos, {nombre}: cada evidencia apunta a Rodrigo Salas. Conocía el museo, lo vigiló toda la semana y su auto fue el último en pasar."
+   ],
+   "evidencia_cierre": "Culpable: Rodrigo Salas, exguardia del museo",
+   "pasos": [
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "Cuenta cuántas veces pasó el JKL-482 por el Museo Central.",
+     "inicio": "El JKL-482 pasó al último la noche del robo. ¿Fue casualidad? No quiero ver cada registro: quiero el número.",
+     "ejemplo": "SELECT COUNT(*) FROM libros WHERE paginas > 300 → 4 (cuántos libros tienen más de 300 páginas).",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0
+       ],
+       "texto": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        1
+       ],
+       "explica": "`COUNT(*)` va en lugar de las columnas: no muestra las filas, las cuenta. El resultado es un solo número.",
+       "indica": "Del cajón Reservadas, coloca `COUNT(*)` después de `SELECT`.",
+       "marca": "COUNT(*)",
+       "n": 1,
+       "palabras": [
+        "COUNT(*)"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "orienta",
+       "huecos": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "texto": "El resto ya lo sabes: de la carpeta de cámaras, solo las del JKL-482 en el Museo Central."
+      }
+     ],
+     "al_completar": "Tu consulta dice: «cuenta cuántas veces aparece el JKL-482 en las cámaras del Museo Central». Ejecútala.",
+     "pistas": [
+      "No queremos la lista de registros, sino cuántos hay: las veces que el JKL-482 pasó por el Museo Central.",
+      "`SELECT COUNT(*) FROM libros WHERE paginas > 300` cuenta los libros de más de 300 páginas y devuelve solo el número."
+     ],
+     "descubrimiento": "El JKL-482 pasó 5 veces por el museo en una semana. Estaba vigilándolo.",
+     "vega": "Cinco veces en una semana… nadie pasa tanto por un museo de noche.",
+     "evidencia": "JKL-482: 5 veces en el museo en una semana",
+     "destacar": [
+      "5"
+     ],
+     "anota": "Anoté `COUNT(*)` en tu Expediente.",
+     "palabras_extra": [],
+     "sospechosos": [
+      {
+       "accion": "marcar",
+       "placas": [
+        "JKL-482"
+       ],
+       "nota": "pasó 5 veces"
+      }
+     ],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "COUNT(*)",
+      "FROM",
+      "camaras",
+      "WHERE",
+      "placa",
+      "=",
+      "'JKL-482'",
+      "AND",
+      "lugar",
+      "=",
+      "'Museo Central'"
+     ],
+     "tipos": [
+      "reservadas",
+      "reservadas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "COUNT(*)",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "placa",
+       "=",
+       "'JKL-482'",
+       "AND",
+       "lugar",
+       "=",
+       "'Museo Central'"
+      ],
+      [
+       "SELECT",
+       "COUNT(*)",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "lugar",
+       "=",
+       "'Museo Central'",
+       "AND",
+       "placa",
+       "=",
+       "'JKL-482'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "COUNT(*)"
+      ],
+      "filas": [
+       [
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "practica",
+     "objetivo": "¿Y el otro sospechoso? ¿Dónde estuvo el JKL-917 la noche del robo (14 de octubre)? Muestra lugar y hora.",
+     "inicio": "El JKL-917 también pasó por el museo esa noche. Antes de acusar a alguien, revisemos dónde estuvo. Este lo haces tú.",
+     "ejemplo": "",
+     "tramos": [],
+     "al_completar": "",
+     "pistas": [
+      "Todos los lugares donde las cámaras vieron al JKL-917 el 14 de octubre, con su hora.",
+      "`SELECT titulo, paginas FROM libros WHERE id_autor = 2 AND paginas > 100` muestra dos columnas de las filas que cumplen las dos condiciones."
+     ],
+     "descubrimiento": "A las 23:30 pasó por el museo, pero a las 23:38 ya estaba en el Centro Comercial, al otro lado de la ciudad. El robo fue a las 23:40: no pudo ser él.",
+     "vega": "Uno menos. Solo queda el JKL-482… ahora falta saber quién lo maneja.",
+     "evidencia": "JKL-917: coartada en el Centro Comercial, 23:38",
+     "destacar": [
+      "Centro Comercial",
+      "23:38"
+     ],
+     "anota": "",
+     "palabras_extra": [],
+     "sospechosos": [
+      {
+       "accion": "descartar",
+       "placas": [
+        "JKL-917"
+       ],
+       "nota": "tiene coartada"
+      }
+     ],
+     "abre": "",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "lugar",
+      ",",
+      "hora",
+      "FROM",
+      "camaras",
+      "WHERE",
+      "placa",
+      "=",
+      "'JKL-917'",
+      "AND",
+      "fecha",
+      "=",
+      "'2026-10-14'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "lugar",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "placa",
+       "=",
+       "'JKL-917'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'"
+      ],
+      [
+       "SELECT",
+       "lugar",
+       ",",
+       "hora",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "placa",
+       "=",
+       "'JKL-917'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "lugar",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "placa",
+       "=",
+       "'JKL-917'",
+       "AND",
+       "fecha",
+       "=",
+       "'2026-10-14'"
+      ],
+      [
+       "SELECT",
+       "hora",
+       ",",
+       "lugar",
+       "FROM",
+       "camaras",
+       "WHERE",
+       "fecha",
+       "=",
+       "'2026-10-14'",
+       "AND",
+       "placa",
+       "=",
+       "'JKL-917'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "lugar",
+       "hora"
+      ],
+      "filas": [
+       [
+        "Museo Central",
+        "23:30"
+       ],
+       [
+        "Centro Comercial",
+        "23:38"
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "Busca el número de dueño del auto JKL-482.",
+     "inicio": "Abre la carpeta vehiculos en tu Expediente. ¿Ves la columna `id_dueno`? La carpeta de autos no guarda el nombre del dueño: guarda su número.",
+     "ejemplo": "",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0
+       ],
+       "texto": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        1
+       ],
+       "explica": "La carpeta `vehiculos` no guarda el nombre del dueño, guarda su número en la columna `id_dueno`. Ese número es el `id` de una persona en otra carpeta: `personas`. Así se conectan las carpetas.",
+       "indica": "Del cajón Columnas, coloca `id_dueno` después de `SELECT`.",
+       "marca": "",
+       "n": 1,
+       "palabras": [
+        "conectadas"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "orienta",
+       "huecos": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "texto": "El resto ya lo sabes: de la carpeta de vehículos, solo el JKL-482."
+      }
+     ],
+     "al_completar": "Tu consulta dice: «el número de dueño del vehículo con placa JKL-482». Ejecútala.",
+     "pistas": [
+      "De la carpeta de autos, solo el número de dueño del JKL-482.",
+      "`SELECT id_autor FROM libros WHERE titulo = 'Pedro Páramo'` da el número del autor; su nombre está en otra carpeta, autores."
+     ],
+     "descubrimiento": "El dueño es la persona número 1… pero aquí no dice su nombre. Los nombres están en la carpeta personas.",
+     "vega": "",
+     "evidencia": "El dueño del JKL-482 es la persona número 1",
+     "destacar": [
+      "1"
+     ],
+     "anota": "Anoté en tu Expediente cómo se conectan las carpetas.",
+     "palabras_extra": [],
+     "sospechosos": [],
+     "abre": "carpetas:vehiculos",
+     "pista3_partes": [],
+     "solucion": [
+      "SELECT",
+      "id_dueno",
+      "FROM",
+      "vehiculos",
+      "WHERE",
+      "placa",
+      "=",
+      "'JKL-482'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "id_dueno",
+       "FROM",
+       "vehiculos",
+       "WHERE",
+       "placa",
+       "=",
+       "'JKL-482'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "id_dueno"
+      ],
+      "filas": [
+       [
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "si_pone": {},
+     "tipo": "guiado",
+     "objetivo": "Une las carpetas: muestra el nombre y la ocupación del dueño del auto JKL-482.",
+     "inicio": "Podrías buscar a la persona 1 en otra consulta, pero un buen detective une las dos carpetas en una sola. Te explico cómo.",
+     "ejemplo": "SELECT autores.nombre FROM libros INNER JOIN autores ON libros.id_autor = autores.id WHERE libros.titulo = 'Pedro Páramo' → Juan Rulfo.",
+     "tramos": [
+      {
+       "tipo": "orienta",
+       "huecos": [
+        0
+       ],
+       "texto": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        1,
+        2,
+        3
+       ],
+       "explica": "Vamos a usar dos carpetas, así que hay que decir de cuál es cada columna, con un punto: `personas.nombre` es «la columna nombre de la carpeta personas».",
+       "indica": "Del cajón Columnas, coloca `personas.nombre`, la coma y `personas.ocupacion`.",
+       "marca": "autores.nombre",
+       "n": 1,
+       "palabras": [
+        "carpeta.columna"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "orienta",
+       "huecos": [
+        4,
+        5
+       ],
+       "texto": "Empezamos por la carpeta de vehículos, como siempre con `FROM`."
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        6
+       ],
+       "explica": "`INNER JOIN` une una segunda carpeta a la primera.",
+       "indica": "Del cajón Reservadas, coloca `INNER JOIN` después de `vehiculos`.",
+       "marca": "INNER JOIN",
+       "n": 1,
+       "palabras": [
+        "INNER JOIN"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        7
+       ],
+       "explica": "La segunda carpeta es la que tiene los nombres: `personas`.",
+       "indica": "Del cajón Carpetas, coloca `personas` después de `INNER JOIN`.",
+       "marca": "autores",
+       "n": 2,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        8
+       ],
+       "explica": "`ON` dice cómo se conectan las dos carpetas: qué columna de una es igual a qué columna de la otra.",
+       "indica": "Del cajón Reservadas, coloca `ON` después de `personas`.",
+       "marca": "ON",
+       "n": 1,
+       "palabras": [
+        "ON"
+       ],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        9
+       ],
+       "explica": "De vehículos, la columna que guarda el número del dueño.",
+       "indica": "Del cajón Columnas, coloca `vehiculos.id_dueno` después de `ON`.",
+       "marca": "libros.id_autor",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        10
+       ],
+       "explica": "Las dos columnas deben tener el mismo número, así que se unen con `=`.",
+       "indica": "Del cajón Operadores, coloca el `=`.",
+       "marca": "=",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        11
+       ],
+       "explica": "De personas, la columna con el número de cada persona.",
+       "indica": "Del cajón Columnas, coloca `personas.id` después del `=`.",
+       "marca": "autores.id",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      },
+      {
+       "tipo": "pieza",
+       "huecos": [
+        12,
+        13,
+        14,
+        15
+       ],
+       "explica": "La condición ya la conoces. Solo recuerda el punto: la placa está en la carpeta vehiculos, así que es `vehiculos.placa`.",
+       "indica": "Arma la condición: `WHERE`, `vehiculos.placa`, `=` y `'JKL-482'`.",
+       "marca": "WHERE libros.titulo = 'Pedro Páramo'",
+       "n": 1,
+       "palabras": [],
+       "abre": ""
+      }
+     ],
+     "al_completar": "Tu consulta dice: «nombre y ocupación de la persona cuyo id es el número de dueño del JKL-482». Ejecútala.",
+     "pistas": [
+      "El nombre y la ocupación de la persona cuyo `id` es el número de dueño del JKL-482, en una sola consulta.",
+      "Un ejemplo con otras carpetas, parte por parte:"
+     ],
+     "descubrimiento": "El dueño es Rodrigo Salas, exguardia del museo. Conocía los horarios y pasó 5 veces esa semana. ¡Caso resuelto, detective!",
+     "vega": "Rodrigo Salas… el exguardia. Por eso conocía los horarios.",
+     "evidencia": "Rodrigo Salas, exguardia del museo",
+     "destacar": [
+      "Rodrigo Salas",
+      "exguardia del museo"
+     ],
+     "anota": "Anoté `INNER JOIN`, `ON` y `carpeta.columna` en tu Expediente.",
+     "palabras_extra": [],
+     "sospechosos": [
+      {
+       "accion": "culpable",
+       "placas": [
+        "JKL-482"
+       ],
+       "nota": "Rodrigo Salas"
+      }
+     ],
+     "abre": "",
+     "pista3_partes": [
+      [
+       "SELECT autores.nombre",
+       "qué quieres ver, con el nombre de su carpeta"
+      ],
+      [
+       "FROM libros INNER JOIN autores",
+       "qué carpetas se unen"
+      ],
+      [
+       "ON libros.id_autor = autores.id",
+       "cómo se conectan"
+      ],
+      [
+       "WHERE libros.titulo = 'Pedro Páramo'",
+       "qué fila se busca"
+      ],
+      [
+       "→ Juan Rulfo",
+       ""
+      ]
+     ],
+     "solucion": [
+      "SELECT",
+      "personas.nombre",
+      ",",
+      "personas.ocupacion",
+      "FROM",
+      "vehiculos",
+      "INNER JOIN",
+      "personas",
+      "ON",
+      "vehiculos.id_dueno",
+      "=",
+      "personas.id",
+      "WHERE",
+      "vehiculos.placa",
+      "=",
+      "'JKL-482'"
+     ],
+     "tipos": [
+      "reservadas",
+      "columnas",
+      "separador",
+      "columnas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "carpetas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "columnas",
+      "reservadas",
+      "columnas",
+      "operadores",
+      "valores"
+     ],
+     "variantes": [
+      [
+       "SELECT",
+       "personas.nombre",
+       ",",
+       "personas.ocupacion",
+       "FROM",
+       "vehiculos",
+       "INNER JOIN",
+       "personas",
+       "ON",
+       "vehiculos.id_dueno",
+       "=",
+       "personas.id",
+       "WHERE",
+       "vehiculos.placa",
+       "=",
+       "'JKL-482'"
+      ],
+      [
+       "SELECT",
+       "personas.nombre",
+       ",",
+       "personas.ocupacion",
+       "FROM",
+       "vehiculos",
+       "INNER JOIN",
+       "personas",
+       "ON",
+       "personas.id",
+       "=",
+       "vehiculos.id_dueno",
+       "WHERE",
+       "vehiculos.placa",
+       "=",
+       "'JKL-482'"
+      ],
+      [
+       "SELECT",
+       "personas.nombre",
+       ",",
+       "personas.ocupacion",
+       "FROM",
+       "personas",
+       "INNER JOIN",
+       "vehiculos",
+       "ON",
+       "vehiculos.id_dueno",
+       "=",
+       "personas.id",
+       "WHERE",
+       "vehiculos.placa",
+       "=",
+       "'JKL-482'"
+      ],
+      [
+       "SELECT",
+       "personas.nombre",
+       ",",
+       "personas.ocupacion",
+       "FROM",
+       "personas",
+       "INNER JOIN",
+       "vehiculos",
+       "ON",
+       "personas.id",
+       "=",
+       "vehiculos.id_dueno",
+       "WHERE",
+       "vehiculos.placa",
+       "=",
+       "'JKL-482'"
+      ],
+      [
+       "SELECT",
+       "personas.ocupacion",
+       ",",
+       "personas.nombre",
+       "FROM",
+       "vehiculos",
+       "INNER JOIN",
+       "personas",
+       "ON",
+       "vehiculos.id_dueno",
+       "=",
+       "personas.id",
+       "WHERE",
+       "vehiculos.placa",
+       "=",
+       "'JKL-482'"
+      ],
+      [
+       "SELECT",
+       "personas.ocupacion",
+       ",",
+       "personas.nombre",
+       "FROM",
+       "vehiculos",
+       "INNER JOIN",
+       "personas",
+       "ON",
+       "personas.id",
+       "=",
+       "vehiculos.id_dueno",
+       "WHERE",
+       "vehiculos.placa",
+       "=",
+       "'JKL-482'"
+      ],
+      [
+       "SELECT",
+       "personas.ocupacion",
+       ",",
+       "personas.nombre",
+       "FROM",
+       "personas",
+       "INNER JOIN",
+       "vehiculos",
+       "ON",
+       "vehiculos.id_dueno",
+       "=",
+       "personas.id",
+       "WHERE",
+       "vehiculos.placa",
+       "=",
+       "'JKL-482'"
+      ],
+      [
+       "SELECT",
+       "personas.ocupacion",
+       ",",
+       "personas.nombre",
+       "FROM",
+       "personas",
+       "INNER JOIN",
+       "vehiculos",
+       "ON",
+       "personas.id",
+       "=",
+       "vehiculos.id_dueno",
+       "WHERE",
+       "vehiculos.placa",
+       "=",
+       "'JKL-482'"
+      ]
+     ],
+     "resultado": {
+      "columnas": [
+       "nombre",
+       "ocupacion"
+      ],
+      "filas": [
+       [
+        "Rodrigo Salas",
+        "exguardia del museo"
+       ]
+      ]
+     }
+    }
+   ],
+   "bandeja": {
+    "reservadas": [
+     "SELECT",
+     "COUNT(*)",
+     "FROM",
+     "WHERE",
+     "AND",
+     "INNER JOIN",
+     "ON"
+    ],
+    "carpetas": [
+     "camaras",
+     "vehiculos",
+     "personas"
+    ],
+    "columnas": [
+     "placa",
+     "lugar",
+     "hora",
+     "fecha",
+     "id_dueno",
+     "personas.nombre",
+     "personas.ocupacion",
+     "vehiculos.id_dueno",
+     "personas.id",
+     "vehiculos.placa",
+     "id",
+     "modelo",
+     ","
+    ],
+    "operadores": [
+     "=",
+     ">"
+    ],
+    "valores": [
+     "'JKL-482'",
+     "'Museo Central'",
+     "'JKL-917'",
+     "'2026-10-14'"
+    ]
+   }
+  }
+ ]
+}
